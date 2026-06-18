@@ -15,8 +15,10 @@ export function isoWeek(dateStr: string): string {
   return `${date.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
 }
 
-export function classifyProject(project: string): "exploitation" | "exploration" {
-  return /artworkflow|awc-|awc$|volkers|sim-awc/i.test(project) ? "exploitation" : "exploration";
+export function classifyProject(project: string, patterns: string[]): "exploitation" | "exploration" {
+  if (patterns.length === 0) return "exploration";
+  const re = new RegExp(patterns.join("|"), "i");
+  return re.test(project) ? "exploitation" : "exploration";
 }
 
 export interface Learning {
@@ -30,13 +32,15 @@ export interface Learning {
   sessionsByClass: Record<string, number>;
   eventsByClass: Record<string, number>;
   sessionIds: Set<string>;
+  exploitation: string[];
 }
 
-export function emptyLearning(): Learning {
+export function emptyLearning(exploitation: string[] = []): Learning {
   return {
     events: 0, userPrompts: 0, minDate: "", maxDate: "",
     firstSeenTool: {}, firstSeenLang: {}, weekly: {},
     sessionsByClass: {}, eventsByClass: {}, sessionIds: new Set<string>(),
+    exploitation,
   };
 }
 
@@ -48,7 +52,7 @@ function earliest(rec: Record<string, string>, key: string, date: string): void 
 export function addLearningEvent(l: Learning, raw: RawLine, project: string): void {
   l.events += 1;
   const type = getType(raw);
-  const cls = classifyProject(project);
+  const cls = classifyProject(project, l.exploitation);
   l.eventsByClass[cls] = (l.eventsByClass[cls] ?? 0) + 1;
 
   const sid = getSessionId(raw);

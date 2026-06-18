@@ -7,15 +7,16 @@ test("isoWeek groups same week, separates different weeks", () => {
   expect(isoWeek("2026-05-07T10:00:00Z")).toMatch(/^\d{4}-W\d{2}$/);
 });
 
-test("classifyProject splits work vs experiment", () => {
-  expect(classifyProject("-Users-fridzema-workspace-artworkflow")).toBe("exploitation");
-  expect(classifyProject("-Users-fridzema-workspace-awc-api")).toBe("exploitation");
-  expect(classifyProject("-Users-fridzema-workspace-aihub")).toBe("exploration");
-  expect(classifyProject("-Users-fridzema-workspace-suno-skill")).toBe("exploration");
+test("classifyProject splits work vs experiment by injected patterns", () => {
+  const pats = ["acme-corp", "bigclient"];
+  expect(classifyProject("-Users-x-workspace-acme-corp-app", pats)).toBe("exploitation");
+  expect(classifyProject("-Users-x-workspace-bigclient", pats)).toBe("exploitation");
+  expect(classifyProject("-Users-x-workspace-artworkflow", pats)).toBe("exploration"); // not in injected patterns
+  expect(classifyProject("-Users-x-workspace-anything", [])).toBe("exploration");
 });
 
 test("aggregator tracks first-seen, weekly prompts, and class split", () => {
-  const l = emptyLearning();
+  const l = emptyLearning(["artworkflow"]);
   addLearningEvent(l, {
     type: "assistant", sessionId: "s1", timestamp: "2026-05-08T10:00:00Z",
     message: { content: [{ type: "tool_use", name: "Edit", input: { file_path: "/x/a.swift" } }] },
