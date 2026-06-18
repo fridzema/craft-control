@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<!-- SAMPLE — illustrative, FICTIONAL data for a made-up developer. Not real output.
+     Generate your own from your data with /synthesize. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Craft control — sample report (fictional data)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#edf0ee;--paper-2:#e4e9e5;--card:#f6f8f6;--ink:#172528;--ink-soft:#475458;
+  --petrol:#155e60;--petrol-deep:#0d4446;--explore:#3f6d8c;--explore-soft:#dbe6ee;
+  --redline:#b5392a;--redline-soft:#f0d8d2;--line:#ccd4cf;--maxw:780px;
+  --disp:"Space Grotesk",system-ui,sans-serif;--body:"Newsreader",Georgia,serif;--mono:"Space Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.62;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px}
+section{padding:60px 0;border-top:1px solid var(--line)}section:first-of-type{border-top:none}
+h1,h2,h3,.eyebrow,.num{font-family:var(--disp)}
+h2{font-size:clamp(1.5rem,4.5vw,2.1rem);font-weight:600;letter-spacing:-.01em;line-height:1.12;margin:0 0 .5em}
+h3{font-size:1.12rem;font-weight:600;margin:0 0 .35em;letter-spacing:-.005em}
+p{margin:0 0 1.05em}
+.eyebrow{font-size:.74rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--petrol);font-family:var(--mono)}
+strong{font-weight:600}
+.banner{background:var(--redline-soft);border-bottom:1px solid #e2b6ac;color:#7a261b;text-align:center;font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;padding:9px 12px}
+.hero{padding:64px 0 52px;text-align:center}
+.hero h1{font-size:clamp(3rem,13vw,6rem);font-weight:700;letter-spacing:-.035em;line-height:.92;margin:.25em 0 .15em}
+.hero .sub{font-family:var(--disp);font-weight:500;font-size:clamp(1rem,3vw,1.2rem);color:var(--ink-soft);letter-spacing:-.01em;margin-bottom:1.4em}
+.essence{font-style:italic;font-size:clamp(1.18rem,3.4vw,1.45rem);line-height:1.45;max-width:30ch;margin:0 auto;color:var(--ink)}
+.gauge-wrap{margin:34px auto 8px;max-width:430px}
+.gauge-cap{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--ink-soft);text-transform:uppercase}
+.lede p:first-child::first-letter{font-family:var(--disp);font-weight:700;float:left;font-size:3.4em;line-height:.78;padding:.05em .12em 0 0;color:var(--petrol);}
+figure{margin:32px 0 8px}figure svg{display:block;width:100%;height:auto}
+figcaption{font-family:var(--mono);font-size:.74rem;color:var(--ink-soft);margin-top:10px;letter-spacing:.02em}
+.chart-frame{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px 14px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:7px}.swatch{width:16px;height:6px;border-radius:3px;display:inline-block}
+.bars{display:grid;gap:10px;margin:4px 0}
+.barrow{display:grid;grid-template-columns:128px 1fr 64px;gap:12px;align-items:center;font-family:var(--mono);font-size:.74rem}
+.barrow .track{background:var(--paper-2);border-radius:5px;height:18px;overflow:hidden}
+.barrow .fill{height:100%;background:var(--petrol);border-radius:5px}
+.barrow .val{text-align:right;color:var(--ink-soft)}.barrow.mark .fill{background:var(--redline)}
+.barrow .lbl{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.principles{display:grid;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.principle{background:var(--card);padding:22px 24px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.principle .num{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--petrol);background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:6px 9px;line-height:1;white-space:nowrap}
+.principle p{margin:0;font-size:.96rem;line-height:1.5;color:var(--ink-soft)}
+.principle h3{font-family:var(--body);font-weight:500;font-size:1.18rem;letter-spacing:0}
+.pull{padding:52px 0}
+.pull blockquote{margin:0;font-family:var(--disp);font-weight:500;font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.18;letter-spacing:-.02em;text-align:center;color:var(--ink)}
+.pull .mark{color:var(--redline)}
+.rules{display:grid;gap:16px}
+.rule{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--redline);border-radius:12px;padding:20px 22px}
+.rule .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--redline);font-weight:700}
+.rule h3{margin:.3em 0 .3em}.rule p{margin:0;font-size:.96rem;color:var(--ink-soft);line-height:1.5}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto;margin:26px 0 8px}
+.mermaid{font-family:var(--disp)!important}
+.snel{background:var(--ink);color:#dfe6e3;border-radius:16px;padding:30px 28px}
+.snel h2{color:#fff;margin-bottom:.7em}.snel .eyebrow{color:#7fb8b3}
+.checkgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 34px}
+.checkcol h3{font-family:var(--disp);color:#fff;font-size:.92rem;letter-spacing:.04em;border-bottom:1px solid #2b3c40;padding-bottom:9px;margin:0 0 4px}
+.check{list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:.82rem}
+.check li{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid #2b3c40;align-items:flex-start;line-height:1.4}
+.check li:last-child{border-bottom:none}
+.box{flex:0 0 auto;width:15px;height:15px;border:2px solid #5c7d7a;border-radius:4px;margin-top:2px}
+.snel .closer{font-family:var(--body);font-style:italic;font-size:1.06rem;color:#fff;margin-top:24px;line-height:1.45}
+footer{padding:46px 0 70px;text-align:center;color:var(--ink-soft);font-family:var(--mono);font-size:.74rem;letter-spacing:.03em}
+@media(max-width:560px){body{font-size:18px}section{padding:46px 0}.principle{grid-template-columns:1fr;gap:10px}.checkgrid{grid-template-columns:1fr;gap:8px}.barrow{grid-template-columns:96px 1fr 52px;gap:8px;font-size:.68rem}}
+@media(prefers-reduced-motion:no-preference){.sweep{transform-box:view-box;transform-origin:200px 200px;animation:rotate 6s linear infinite}@keyframes rotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}}
+</style>
+</head>
+<body>
+<div class="banner">SAMPLE REPORT · illustrative, fictional data · generate your own with /synthesize</div>
+
+<header class="hero wrap">
+  <div class="eyebrow">Sample · craft-control</div>
+  <h1>Craft control</h1>
+  <div class="sub">Become a better developer, measured from your own work</div>
+  <p class="essence">You don't get better by shipping more, but by reining in what you ship.</p>
+  <div class="gauge-wrap" aria-hidden="true">
+    <svg viewBox="0 0 400 400" role="img" aria-label="Tech radar with four rings">
+      <circle cx="200" cy="200" r="170" fill="none" stroke="#d3dbd6" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="125" fill="none" stroke="#d3dbd6" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="80" fill="none" stroke="#d3dbd6" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="35" fill="none" stroke="#d3dbd6" stroke-width="1.5"/>
+      <g class="sweep">
+        <path d="M 200 200 L 200 30 A 170 170 0 0 1 320 80 Z" fill="#155e60" opacity="0.10"/>
+        <line x1="200" y1="200" x2="200" y2="30" stroke="#155e60" stroke-width="2"/>
+      </g>
+      <circle cx="232" cy="176" r="6" fill="#155e60"/><circle cx="170" cy="226" r="6" fill="#155e60"/><circle cx="214" cy="244" r="6" fill="#155e60"/>
+      <circle cx="268" cy="140" r="6" fill="#3f6d8c"/><circle cx="132" cy="262" r="6" fill="#3f6d8c"/>
+      <circle cx="96" cy="150" r="6" fill="#b5392a"/><circle cx="300" cy="280" r="6" fill="#b5392a"/>
+      <circle cx="200" cy="200" r="4" fill="#172528"/>
+    </svg>
+  </div>
+  <div class="gauge-cap">your stack as a radar, not a feeling</div>
+</header>
+
+<main>
+
+<section class="wrap lede">
+  <div class="eyebrow">The premise</div>
+  <h2>Your best data source is you</h2>
+  <p>This report rests on four weeks of one developer's own work: 620 transcripts, roughly 52,000 events, 40 conversations. It is not advice from a blog post; it is what their logbook actually shows.</p>
+  <p>The reason to measure yourself rather than read more best practices is simple. Once agents do the typing, the scarce thing is judgement, and judgement improves by seeing your own habits and changing one at a time.</p>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">What the data says</div>
+  <h2>The raw picture</h2>
+  <p>Three numbers set the tone: heavy shell use, far more reading than writing, and steady parallelism.</p>
+  <figure>
+    <div class="chart-frame">
+      <div class="bars">
+        <div class="barrow"><span class="lbl">Bash</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">6.2k</span></div>
+        <div class="barrow"><span class="lbl">Read</span><div class="track"><div class="fill" style="width:55%"></div></div><span class="val">3.4k</span></div>
+        <div class="barrow"><span class="lbl">Edit</span><div class="track"><div class="fill" style="width:21%"></div></div><span class="val">1.3k</span></div>
+        <div class="barrow"><span class="lbl">Write</span><div class="track"><div class="fill" style="width:9%"></div></div><span class="val">540</span></div>
+        <div class="barrow"><span class="lbl">Agent</span><div class="track"><div class="fill" style="width:4%"></div></div><span class="val">210</span></div>
+      </div>
+      <div class="legend"><span><i class="swatch" style="background:#155e60"></i> tool calls over the window</span></div>
+    </div>
+    <figcaption>Read-to-Edit runs ~2.6:1 — reading before changing. A healthy default.</figcaption>
+  </figure>
+  <p>The read-before-edit ratio is a quiet strength. The Bash dominance is worth a glance: much of it is tests and git, but some are file operations the dedicated tools do more cleanly.</p>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">Time</div>
+  <h2>When you actually work</h2>
+  <p>Activity peaks mid-morning and tapers through the afternoon. The practical move is to put your heaviest judgement work in that window and protect it.</p>
+  <figure>
+    <div class="chart-frame">
+      <svg viewBox="0 0 600 220" role="img" aria-label="Activity by hour of day">
+        <line x1="40" y1="20" x2="40" y2="170" stroke="#ccd4cf" stroke-width="1.5"/>
+        <line x1="40" y1="170" x2="570" y2="170" stroke="#ccd4cf" stroke-width="1.5"/>
+        <polyline fill="none" stroke="#155e60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+          points="40,158 84,156 128,150 172,128 216,96 260,66 304,72 348,92 392,104 436,120 480,136 524,150 568,160"/>
+        <circle cx="260" cy="66" r="5" fill="#b5392a"/>
+        <text x="260" y="54" text-anchor="middle" fill="#b5392a" font-family="Space Mono, monospace" font-size="12">~10:00</text>
+        <text x="34" y="28" text-anchor="end" fill="#475458" font-family="Space Mono, monospace" font-size="11">high</text>
+        <text x="34" y="168" text-anchor="end" fill="#475458" font-family="Space Mono, monospace" font-size="11">low</text>
+        <text x="40" y="190" fill="#475458" font-family="Space Mono, monospace" font-size="11">00</text>
+        <text x="300" y="190" text-anchor="middle" fill="#475458" font-family="Space Mono, monospace" font-size="11">12</text>
+        <text x="568" y="190" text-anchor="end" fill="#475458" font-family="Space Mono, monospace" font-size="11">23</text>
+      </svg>
+    </div>
+    <figcaption>Assistant activity by local hour.</figcaption>
+  </figure>
+</section>
+
+<section class="pull wrap">
+  <blockquote>Your rework isn't bugs.<br><span class="mark">It's scope.</span></blockquote>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">The core</div>
+  <h2>You steer on scope, not on errors</h2>
+  <p>The most telling signal is what your corrections are about.</p>
+  <figure>
+    <div class="chart-frame">
+      <div class="bars">
+        <div class="barrow mark"><span class="lbl">scope</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">180</span></div>
+        <div class="barrow"><span class="lbl">abort</span><div class="track"><div class="fill" style="width:22%"></div></div><span class="val">40</span></div>
+        <div class="barrow"><span class="lbl">wrong</span><div class="track"><div class="fill" style="width:12%"></div></div><span class="val">22</span></div>
+        <div class="barrow"><span class="lbl">revert</span><div class="track"><div class="fill" style="width:5%"></div></div><span class="val">9</span></div>
+      </div>
+      <div class="legend"><span><i class="swatch" style="background:#b5392a"></i> dominant</span><span><i class="swatch" style="background:#155e60"></i> the rest</span></div>
+    </div>
+    <figcaption>Corrections by kind. "scope" = rein in, simplify, nothing extra.</figcaption>
+  </figure>
+  <p>The agent is rarely actually wrong (22). Most steering is pushing back on over-build. The cheapest fix is to state the scope constraint up front — in plan mode — instead of correcting it after the fact.</p>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">Four dimensions, measured</div>
+  <h2>Where you stand</h2>
+  <p>The framework measures four dimensions. Each point traces back to the data.</p>
+  <div class="principles">
+    <div class="principle"><span class="num">D1</span><div><h3>AI / agent workflow</h3><p>Strong read discipline, modest fan-out (~5 agents/conversation). Plan mode used in only 12 of 40 conversations — the main gap.</p></div></div>
+    <div class="principle"><span class="num">D2</span><div><h3>Code quality</h3><p>Edit precision excellent (0.5% failures). You verify, but lean on tests (480) over typecheck (90) and lint (70).</p></div></div>
+    <div class="principle"><span class="num">D3</span><div><h3>Tech radar</h3><p>TypeScript/React is the spine; Python is a real secondary lane. A pile of old jQuery repos is the past, not the present.</p></div></div>
+    <div class="principle"><span class="num">D4</span><div><h3>Learning &amp; growth</h3><p>Exploration is 45% of sessions — balanced. Rust appeared this window as a new, deliberate trial.</p></div></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">Tech radar</div>
+  <h2>What you build vs what you think you build</h2>
+  <div class="rules">
+    <div class="rule" style="border-left-color:#155e60"><div class="tag" style="color:#155e60">Adopt</div><h3>TypeScript · React</h3><p>3.1k TS/TSX edits across active repos — the backbone. Deepen, don't broaden.</p></div>
+    <div class="rule" style="border-left-color:#3f6d8c"><div class="tag" style="color:#3f6d8c">Trial</div><h3>Python · Rust</h3><p>Python is a steady secondary (820 edits); Rust is newly adopted this window. Invest deliberately.</p></div>
+    <div class="rule" style="border-left-color:#3f6d8c"><div class="tag" style="color:#3f6d8c">Assess</div><h3>Go · serverless tooling</h3><p>Occasional, exploratory. Watch whether it grows into real use.</p></div>
+    <div class="rule" style="border-left-color:#b5392a"><div class="tag" style="color:#b5392a">Hold</div><h3>Legacy jQuery repos</h3><p>14 of 60 GitHub repos are abandoned, mostly old jQuery plugins. Archive them.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">The feedback loop</div>
+  <h2>A living system, not a snapshot</h2>
+  <p>The difference between a one-off self-audit and a framework is the loop. These numbers come from scripts you re-run; every change you make, you re-measure.</p>
+  <div class="diagram">
+    <pre class="mermaid">
+flowchart LR
+  A["Measure<br/>make report"] --> B["Finding<br/>analysis/ + framework/"]
+  B --> C["Action<br/>improvement-backlog"]
+  C --> D["Do<br/>one change at a time"]
+  D --> A
+  classDef step fill:#d7e6e2,stroke:#155e60,color:#0d4446;
+  class A,B,C,D step;
+    </pre>
+  </div>
+  <figcaption>The loop. One change per round, then measure whether the number moved.</figcaption>
+</section>
+
+<section class="wrap">
+  <div class="snel">
+    <div class="eyebrow">Quick card</div>
+    <h2>The next moves</h2>
+    <div class="checkgrid">
+      <div class="checkcol">
+        <h3>High leverage</h3>
+        <ul class="check">
+          <li><span class="box"></span>State scope/simplicity up front; default to plan mode for multi-file work.</li>
+          <li><span class="box"></span>Add a "typecheck + lint before done" step on TS work.</li>
+          <li><span class="box"></span>Cap concurrent agents at 1-2.</li>
+        </ul>
+      </div>
+      <div class="checkcol">
+        <h3>Cleanup &amp; aim</h3>
+        <ul class="check">
+          <li><span class="box"></span>Archive the 14 abandoned jQuery repos.</li>
+          <li><span class="box"></span>Decide on Rust: invest or park.</li>
+          <li><span class="box"></span>Split the two components edited 20+ times in one sitting.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="closer">One thing to remember: you get better by changing one pattern at a time and re-measuring, not by producing more.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">The personal line</div>
+  <h2>Measure yourself against yesterday</h2>
+  <p>A measurement system can become a new way to feel inadequate. Don't let it. The yardstick is not an ideal developer who exists nowhere — it is who you were a month ago. This report exists to make that distance visible, not to manufacture guilt.</p>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">References</div>
+  <h2>What this rests on</h2>
+  <div class="refgroup">
+    <ul class="refs" style="list-style:none;margin:0;padding:0">
+      <li style="padding:9px 0;border-top:1px solid var(--line)">Fictional sample data. <span style="color:var(--ink-soft);font-size:.81rem;display:block">Real reports come from analysis/ in your own instance.</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Craft control · sample report · fictional data</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>
+  try{mermaid.initialize({startOnLoad:true,theme:"base",themeVariables:{primaryColor:"#e4e9e5",primaryTextColor:"#172528",primaryBorderColor:"#155e60",lineColor:"#475458",secondaryColor:"#f6f8f6",tertiaryColor:"#f6f8f6",fontFamily:"Space Grotesk, sans-serif",fontSize:"15px"},flowchart:{curve:"basis",padding:14}});}catch(e){console.warn("mermaid init",e);}
+</script>
+</body>
+</html>
