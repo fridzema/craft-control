@@ -1,0 +1,13 @@
+{
+  "name": "craft-control",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "mine": "bun run tools/mine-history.ts",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5"
+  }
+}
