@@ -1,3 +1,5 @@
+import { DEFAULT_THRESHOLDS, type Thresholds } from "./config";
+
 const EXT_LANG: Record<string, string> = {
   ts: "TypeScript", tsx: "TypeScript", mts: "TypeScript", cts: "TypeScript",
   js: "JavaScript", mjs: "JavaScript", cjs: "JavaScript", jsx: "JavaScript",
@@ -28,19 +30,20 @@ export function daysSince(iso: string, now: Date): number {
 export function activityStatus(
   iso: string | undefined,
   now: Date,
+  t: Thresholds = DEFAULT_THRESHOLDS,
 ): "active" | "dormant" | "abandoned" | "unknown" {
   if (!iso) return "unknown";
   const d = daysSince(iso, now);
   if (!Number.isFinite(d)) return "unknown";
-  if (d <= 90) return "active";
-  if (d <= 365) return "dormant";
+  if (d <= t.activeDays) return "active";
+  if (d <= t.dormantDays) return "dormant";
   return "abandoned";
 }
 
-export function readmeTier(words: number): "none" | "stub" | "ok" | "rich" {
+export function readmeTier(words: number, t: Thresholds = DEFAULT_THRESHOLDS): "none" | "stub" | "ok" | "rich" {
   if (words <= 0) return "none";
-  if (words < 100) return "stub";
-  if (words < 400) return "ok";
+  if (words < t.readmeStub) return "stub";
+  if (words < t.readmeOk) return "ok";
   return "rich";
 }
 
