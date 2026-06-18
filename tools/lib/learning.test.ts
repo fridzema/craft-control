@@ -11,24 +11,24 @@ test("classifyProject splits work vs experiment by injected patterns", () => {
   const pats = ["acme-corp", "bigclient"];
   expect(classifyProject("-Users-x-workspace-acme-corp-app", pats)).toBe("exploitation");
   expect(classifyProject("-Users-x-workspace-bigclient", pats)).toBe("exploitation");
-  expect(classifyProject("-Users-x-workspace-artworkflow", pats)).toBe("exploration"); // not in injected patterns
+  expect(classifyProject("-Users-x-workspace-sideproject", pats)).toBe("exploration"); // not in injected patterns
   expect(classifyProject("-Users-x-workspace-anything", [])).toBe("exploration");
 });
 
 test("aggregator tracks first-seen, weekly prompts, and class split", () => {
-  const l = emptyLearning(["artworkflow"]);
+  const l = emptyLearning(["clientwork"]);
   addLearningEvent(l, {
     type: "assistant", sessionId: "s1", timestamp: "2026-05-08T10:00:00Z",
     message: { content: [{ type: "tool_use", name: "Edit", input: { file_path: "/x/a.swift" } }] },
-  }, "-Users-fridzema-workspace-microscope");
+  }, "-Users-dev-workspace-myapp");
   addLearningEvent(l, {
     type: "assistant", sessionId: "s1", timestamp: "2026-05-20T10:00:00Z",
     message: { content: [{ type: "tool_use", name: "Edit", input: { file_path: "/x/b.swift" } }] },
-  }, "-Users-fridzema-workspace-microscope");
+  }, "-Users-dev-workspace-myapp");
   addLearningEvent(l, {
     type: "user", sessionId: "s1", isMeta: false, timestamp: "2026-05-08T10:01:00Z",
     message: { content: "do the thing" },
-  }, "-Users-fridzema-workspace-microscope");
+  }, "-Users-dev-workspace-myapp");
 
   expect(l.firstSeenTool["Edit"]).toBe("2026-05-08");
   expect(l.firstSeenLang["Swift"]).toBe("2026-05-08");
