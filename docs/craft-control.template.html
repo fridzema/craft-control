@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<!--
+  craft-control designed-report TEMPLATE.
+
+  The /synthesize command fills the SLOTs below from the user's data:
+    - prose grounded in framework/<dimension>/findings.md + framework/synthesis.md
+    - figure numbers from analysis/<dimension>/<date>-report.md and data/*.json
+
+  Rules for the generator:
+    - Never invent figures; use values from the reports.
+    - Keep all CSS and component markup; only replace SLOT regions.
+    - Bar widths: set the widest item to 100% and scale the rest proportionally.
+    - Default language English; honor a requested language.
+    - Output to docs/craft-control.html (do not overwrite this template).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Craft control — become a better developer, measured from your own work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#edf0ee;
+  --paper-2:#e4e9e5;
+  --card:#f6f8f6;
+  --ink:#172528;
+  --ink-soft:#475458;
+  --petrol:#155e60;
+  --petrol-deep:#0d4446;
+  --explore:#3f6d8c;
+  --explore-soft:#dbe6ee;
+  --redline:#b5392a;
+  --redline-soft:#f0d8d2;
+  --line:#ccd4cf;
+  --maxw:780px;
+  --disp:"Space Grotesk",system-ui,sans-serif;
+  --body:"Newsreader",Georgia,serif;
+  --mono:"Space Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:19px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px}
+section{padding:60px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+h1,h2,h3,.eyebrow,.label,.num,nav,.partnum{font-family:var(--disp)}
+h2{font-size:clamp(1.5rem,4.5vw,2.1rem);font-weight:600;letter-spacing:-.01em;line-height:1.12;margin:0 0 .5em}
+h3{font-size:1.12rem;font-weight:600;margin:0 0 .35em;letter-spacing:-.005em}
+p{margin:0 0 1.05em}
+.eyebrow{font-size:.74rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--petrol);font-family:var(--mono)}
+strong{font-weight:600}
+a{color:var(--petrol-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--petrol);outline-offset:3px;border-radius:2px}
+.hero{padding:74px 0 58px;text-align:center}
+.hero h1{font-size:clamp(3rem,13vw,6rem);font-weight:700;letter-spacing:-.035em;line-height:.92;margin:.25em 0 .15em}
+.hero .sub{font-family:var(--disp);font-weight:500;font-size:clamp(1rem,3vw,1.2rem);color:var(--ink-soft);letter-spacing:-.01em;margin-bottom:1.4em}
+.essence{font-style:italic;font-size:clamp(1.18rem,3.4vw,1.45rem);line-height:1.45;max-width:30ch;margin:0 auto;color:var(--ink)}
+.gauge-wrap{margin:34px auto 8px;max-width:430px}
+.gauge-cap{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--ink-soft);text-transform:uppercase}
+.lede p:first-child::first-letter{
+  font-family:var(--disp);font-weight:700;float:left;font-size:3.4em;line-height:.78;
+  padding:.05em .12em 0 0;color:var(--petrol);
+}
+figure{margin:32px 0 8px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-family:var(--mono);font-size:.74rem;color:var(--ink-soft);margin-top:10px;letter-spacing:.02em}
+.chart-frame{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px 14px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.swatch{width:16px;height:6px;border-radius:3px;display:inline-block}
+.bars{display:grid;gap:10px;margin:4px 0}
+.barrow{display:grid;grid-template-columns:128px 1fr 64px;gap:12px;align-items:center;font-family:var(--mono);font-size:.74rem}
+.barrow .track{background:var(--paper-2);border-radius:5px;height:18px;overflow:hidden}
+.barrow .fill{height:100%;background:var(--petrol);border-radius:5px}
+.barrow .val{text-align:right;color:var(--ink-soft)}
+.barrow.mark .fill{background:var(--redline)}
+.barrow .lbl{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.principles{display:grid;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.principle{background:var(--card);padding:22px 24px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.principle .num{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--petrol);background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:6px 9px;line-height:1;white-space:nowrap}
+.principle p{margin:0;font-size:.96rem;line-height:1.5;color:var(--ink-soft)}
+.principle h3{font-family:var(--body);font-weight:500;font-size:1.18rem;letter-spacing:0}
+.pull{padding:52px 0}
+.pull blockquote{margin:0;font-family:var(--disp);font-weight:500;font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.18;letter-spacing:-.02em;text-align:center;color:var(--ink)}
+.pull .mark{color:var(--redline)}
+.rules{display:grid;gap:16px}
+.rule{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--redline);border-radius:12px;padding:20px 22px}
+.rule .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--redline);font-weight:700}
+.rule h3{margin:.3em 0 .3em}
+.rule p{margin:0;font-size:.96rem;color:var(--ink-soft);line-height:1.5}
+.knob{font-family:var(--mono);font-size:.82rem;background:var(--redline-soft);color:#7a261b;padding:2px 8px;border-radius:6px}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto;margin:26px 0 8px}
+.mermaid{font-family:var(--disp)!important}
+.snel{background:var(--ink);color:#dfe6e3;border-radius:16px;padding:30px 28px}
+.snel h2{color:#fff;margin-bottom:.7em}
+.snel .eyebrow{color:#7fb8b3}
+.checkgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 34px}
+.checkcol h3{font-family:var(--disp);color:#fff;font-size:.92rem;letter-spacing:.04em;border-bottom:1px solid #2b3c40;padding-bottom:9px;margin:0 0 4px}
+.check{list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:.82rem}
+.check li{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid #2b3c40;align-items:flex-start;line-height:1.4}
+.check li:last-child{border-bottom:none}
+.box{flex:0 0 auto;width:15px;height:15px;border:2px solid #5c7d7a;border-radius:4px;margin-top:2px}
+.snel .closer{font-family:var(--body);font-style:italic;font-size:1.06rem;color:#fff;margin-top:24px;line-height:1.45}
+.refgroup{margin-bottom:24px}
+.refgroup h3{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--petrol);margin-bottom:11px}
+.refs{list-style:none;margin:0;padding:0}
+.refs li{padding:9px 0;border-top:1px solid var(--line);font-size:.88rem;line-height:1.45}
+.refs li:first-child{border-top:none}
+.refs .src{color:var(--ink-soft);font-size:.81rem;display:block}
+footer{padding:46px 0 70px;text-align:center;color:var(--ink-soft);font-family:var(--mono);font-size:.74rem;letter-spacing:.03em}
+@media(max-width:560px){
+  body{font-size:18px}
+  section{padding:46px 0}
+  .principle{grid-template-columns:1fr;gap:10px}
+  .checkgrid{grid-template-columns:1fr;gap:8px}
+  .barrow{grid-template-columns:96px 1fr 52px;gap:8px;font-size:.68rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  .sweep{transform-box:view-box;transform-origin:200px 200px;animation:rotate 6s linear infinite}
+  @keyframes rotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <div class="eyebrow">Personal methodology · evidence-driven</div>
+  <h1>Craft control</h1>
+  <div class="sub">Become a better developer, measured from your own work</div>
+  <!-- SLOT essence: one short italic line capturing the through-line of the synthesis (framework/synthesis.md). -->
+  <p class="essence">[Essence line — the single idea this report turns on.]</p>
+
+  <div class="gauge-wrap" aria-hidden="true">
+    <svg viewBox="0 0 400 400" role="img" aria-label="Tech radar with four rings">
+      <circle cx="200" cy="200" r="170" fill="none" stroke="#d3dbd6" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="125" fill="none" stroke="#d3dbd6" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="80" fill="none" stroke="#d3dbd6" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="35" fill="none" stroke="#d3dbd6" stroke-width="1.5"/>
+      <g class="sweep">
+        <path d="M 200 200 L 200 30 A 170 170 0 0 1 320 80 Z" fill="#155e60" opacity="0.10"/>
+        <line x1="200" y1="200" x2="200" y2="30" stroke="#155e60" stroke-width="2"/>
+      </g>
+      <circle cx="232" cy="176" r="6" fill="#155e60"/>
+      <circle cx="170" cy="226" r="6" fill="#155e60"/>
+      <circle cx="214" cy="244" r="6" fill="#155e60"/>
+      <circle cx="268" cy="140" r="6" fill="#3f6d8c"/>
+      <circle cx="132" cy="262" r="6" fill="#3f6d8c"/>
+      <circle cx="96" cy="150" r="6" fill="#b5392a"/>
+      <circle cx="300" cy="280" r="6" fill="#b5392a"/>
+      <circle cx="200" cy="200" r="4" fill="#172528"/>
+    </svg>
+  </div>
+  <div class="gauge-cap">your stack as a radar, not a feeling</div>
+</header>
+
+<main>
+
+<section class="wrap lede">
+  <div class="eyebrow">The premise</div>
+  <h2>Your best data source is you</h2>
+  <!-- SLOT premise: 2 short paragraphs. Frame that this rests on the user's own data —
+       cite the window, transcript count, event count, conversation count from
+       analysis/claude-history. Then state why evidence beats intuition for craft. -->
+  <p>[Paragraph 1 — what this rests on: the real numbers from your history (window, transcripts, events).]</p>
+  <p>[Paragraph 2 — why measuring your own patterns beats generic advice.]</p>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">What the data says</div>
+  <h2>The raw picture</h2>
+  <!-- SLOT tools-intro: one sentence setting up the tool histogram. -->
+  <p>[One-line setup for the tool histogram.]</p>
+
+  <figure>
+    <div class="chart-frame">
+      <div class="bars">
+        <!-- SLOT tools-bars: top ~5 tools from analysis/claude-history. Widest = width:100%, others proportional. -->
+        <div class="barrow"><span class="lbl">[tool 1]</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">[n]</span></div>
+        <div class="barrow"><span class="lbl">[tool 2]</span><div class="track"><div class="fill" style="width:55%"></div></div><span class="val">[n]</span></div>
+        <div class="barrow"><span class="lbl">[tool 3]</span><div class="track"><div class="fill" style="width:30%"></div></div><span class="val">[n]</span></div>
+        <div class="barrow"><span class="lbl">[tool 4]</span><div class="track"><div class="fill" style="width:15%"></div></div><span class="val">[n]</span></div>
+        <div class="barrow"><span class="lbl">[tool 5]</span><div class="track"><div class="fill" style="width:8%"></div></div><span class="val">[n]</span></div>
+      </div>
+      <div class="legend"><span><i class="swatch" style="background:#155e60"></i> tool calls over the window</span></div>
+    </div>
+    <!-- SLOT tools-caption: one line interpreting the histogram. -->
+    <figcaption>[Caption — what the tool mix says.]</figcaption>
+  </figure>
+
+  <!-- SLOT tools-prose: 1 paragraph on read/edit discipline, shell reliance, agent fan-out, etc. -->
+  <p>[Paragraph interpreting the tool usage.]</p>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">Time</div>
+  <h2>When you actually work</h2>
+  <!-- SLOT time-prose: 1-2 paragraphs on the time-of-day pattern (peak hour) from analysis/claude-history. -->
+  <p>[Paragraph on your peak hours and what to do with them.]</p>
+
+  <figure>
+    <div class="chart-frame">
+      <svg viewBox="0 0 600 220" role="img" aria-label="Activity by hour of day">
+        <line x1="40" y1="20" x2="40" y2="170" stroke="#ccd4cf" stroke-width="1.5"/>
+        <line x1="40" y1="170" x2="570" y2="170" stroke="#ccd4cf" stroke-width="1.5"/>
+        <!-- SLOT time-polyline: 13 points across the day from the hours histogram; mark the peak with the circle+text below. -->
+        <polyline fill="none" stroke="#155e60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+          points="40,150 84,150 128,140 172,120 216,95 260,70 304,60 348,80 392,90 436,110 480,130 524,148 568,158"/>
+        <circle cx="304" cy="60" r="5" fill="#b5392a"/>
+        <text x="304" y="48" text-anchor="middle" fill="#b5392a" font-family="Space Mono, monospace" font-size="12">[peak]</text>
+        <text x="34" y="28" text-anchor="end" fill="#475458" font-family="Space Mono, monospace" font-size="11">high</text>
+        <text x="34" y="168" text-anchor="end" fill="#475458" font-family="Space Mono, monospace" font-size="11">low</text>
+        <text x="40" y="190" fill="#475458" font-family="Space Mono, monospace" font-size="11">00</text>
+        <text x="300" y="190" text-anchor="middle" fill="#475458" font-family="Space Mono, monospace" font-size="11">12</text>
+        <text x="568" y="190" text-anchor="end" fill="#475458" font-family="Space Mono, monospace" font-size="11">23</text>
+      </svg>
+    </div>
+    <figcaption>Assistant activity by local hour.</figcaption>
+  </figure>
+</section>
+
+<section class="pull wrap">
+  <!-- SLOT pull-1: the single sharpest finding as a 1-2 line pull quote; wrap the punch word in <span class="mark">. -->
+  <blockquote>[The sharpest finding,<br><span class="mark">in one line.</span>]</blockquote>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">The core</div>
+  <!-- SLOT core-h2: a heading naming the headline insight (from synthesis.md). -->
+  <h2>[The headline insight]</h2>
+  <!-- SLOT core-intro: one sentence introducing the figure below. -->
+  <p>[Setup for the figure.]</p>
+
+  <figure>
+    <div class="chart-frame">
+      <div class="bars">
+        <!-- SLOT core-bars: a 3-4 row breakdown of the headline metric (e.g. correction taxonomy from analysis/code-quality). Mark the dominant row with class="barrow mark". -->
+        <div class="barrow mark"><span class="lbl">[category 1]</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">[n]</span></div>
+        <div class="barrow"><span class="lbl">[category 2]</span><div class="track"><div class="fill" style="width:20%"></div></div><span class="val">[n]</span></div>
+        <div class="barrow"><span class="lbl">[category 3]</span><div class="track"><div class="fill" style="width:8%"></div></div><span class="val">[n]</span></div>
+      </div>
+      <div class="legend"><span><i class="swatch" style="background:#b5392a"></i> dominant</span><span><i class="swatch" style="background:#155e60"></i> the rest</span></div>
+    </div>
+    <figcaption>[Caption for the headline figure.]</figcaption>
+  </figure>
+
+  <!-- SLOT core-prose: 1 paragraph explaining the insight and the lever it points to. -->
+  <p>[Explain the insight and the change it implies.]</p>
+
+  <div class="diagram" style="display:none"></div>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">Four dimensions, measured</div>
+  <h2>Where you stand</h2>
+  <p>The framework measures four dimensions. Each point traces back to the data.</p>
+  <div class="principles">
+    <!-- SLOT dimensions: fill each card's <p> with 1-2 sentences from the matching findings.md. -->
+    <div class="principle"><span class="num">D1</span><div><h3>AI / agent workflow</h3><p>[From framework/ai-workflow/findings.md.]</p></div></div>
+    <div class="principle"><span class="num">D2</span><div><h3>Code quality</h3><p>[From framework/code-quality/findings.md.]</p></div></div>
+    <div class="principle"><span class="num">D3</span><div><h3>Tech radar</h3><p>[From framework/tech-radar/findings.md.]</p></div></div>
+    <div class="principle"><span class="num">D4</span><div><h3>Learning &amp; growth</h3><p>[From framework/learning/findings.md.]</p></div></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">Tech radar</div>
+  <h2>What you build vs what you think you build</h2>
+  <div class="rules">
+    <!-- SLOT radar: fill each ring from framework/tech-radar/findings.md. Leave a ring out if empty. -->
+    <div class="rule" style="border-left-color:#155e60">
+      <div class="tag" style="color:#155e60">Adopt</div>
+      <h3>[Proven tech]</h3>
+      <p>[Evidence: file/edit counts.]</p>
+    </div>
+    <div class="rule" style="border-left-color:#3f6d8c">
+      <div class="tag" style="color:#3f6d8c">Trial</div>
+      <h3>[Worth investing in]</h3>
+      <p>[Evidence.]</p>
+    </div>
+    <div class="rule" style="border-left-color:#3f6d8c">
+      <div class="tag" style="color:#3f6d8c">Assess</div>
+      <h3>[Watch / experiment]</h3>
+      <p>[Evidence.]</p>
+    </div>
+    <div class="rule" style="border-left-color:#b5392a">
+      <div class="tag" style="color:#b5392a">Hold</div>
+      <h3>[Stop starting new work here]</h3>
+      <p>[Evidence: abandoned counts, legacy clusters.]</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">Code quality</div>
+  <h2>Strengths and levers</h2>
+  <!-- SLOT quality-prose: 2-3 short paragraphs from framework/code-quality/findings.md —
+       lead with a strength, then the levers (verification balance, rework hotspots). -->
+  <p>[Strength paragraph — e.g. edit precision.]</p>
+  <p>[Lever 1 — e.g. verification balance.]</p>
+  <p>[Lever 2 — e.g. rework concentration.]</p>
+</section>
+
+<section class="pull wrap">
+  <!-- SLOT pull-2: a second pull quote (optional; remove the section if nothing fits). -->
+  <blockquote>[A second sharp line,<br><span class="mark">if one fits.</span>]</blockquote>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">The feedback loop</div>
+  <h2>A living system, not a snapshot</h2>
+  <!-- SLOT loop-prose: 1-2 paragraphs on re-running make report / one change at a time. -->
+  <p>[Paragraph on the refresh loop and one-change-at-a-time discipline.]</p>
+
+  <div class="diagram">
+    <pre class="mermaid">
+flowchart LR
+  A["Measure<br/>make mine · scan · quality · learning"] --> B["Finding<br/>analysis/ + framework/"]
+  B --> C["Action<br/>improvement-backlog"]
+  C --> D["Do<br/>one change at a time"]
+  D --> A
+  classDef step fill:#d7e6e2,stroke:#155e60,color:#0d4446;
+  class A,B,C,D step;
+    </pre>
+  </div>
+  <figcaption>The loop. One change per round, then measure whether the number moved.</figcaption>
+</section>
+
+<section class="wrap">
+  <div class="snel">
+    <div class="eyebrow">Quick card</div>
+    <h2>The next moves</h2>
+    <div class="checkgrid">
+      <div class="checkcol">
+        <h3>High leverage</h3>
+        <ul class="check">
+          <!-- SLOT backlog-high: the top high-impact items from framework/improvement-backlog.md. -->
+          <li><span class="box"></span>[High-leverage action 1]</li>
+          <li><span class="box"></span>[High-leverage action 2]</li>
+          <li><span class="box"></span>[High-leverage action 3]</li>
+        </ul>
+      </div>
+      <div class="checkcol">
+        <h3>Cleanup &amp; aim</h3>
+        <ul class="check">
+          <!-- SLOT backlog-cleanup: the housekeeping / medium items from the backlog. -->
+          <li><span class="box"></span>[Action 4]</li>
+          <li><span class="box"></span>[Action 5]</li>
+          <li><span class="box"></span>[Action 6]</li>
+        </ul>
+      </div>
+    </div>
+    <!-- SLOT closer: one italic closing line — the one thing to remember. -->
+    <p class="closer">[One line to remember if you forget the rest.]</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">The personal line</div>
+  <h2>Measure yourself against yesterday</h2>
+  <!-- SLOT personal: 1-2 paragraphs — the growth/sustainability framing; measure against your past self, not an ideal. -->
+  <p>[Closing reflection on healthy self-measurement.]</p>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">References</div>
+  <h2>What this rests on</h2>
+  <div class="refgroup">
+    <h3>The data under this report</h3>
+    <ul class="refs">
+      <li>Claude history. <span class="src">analysis/claude-history/</span></li>
+      <li>Repo scan, machine + GitHub. <span class="src">analysis/repos-machine/, analysis/repos-github/</span></li>
+      <li>Code quality. <span class="src">analysis/code-quality/</span></li>
+      <li>Learning. <span class="src">analysis/learning/</span></li>
+      <li>The living framework. <span class="src">framework/</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  Craft control · self-development framework · craft, measured
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>
+  try{
+    mermaid.initialize({
+      startOnLoad:true,
+      theme:"base",
+      themeVariables:{
+        primaryColor:"#e4e9e5",
+        primaryTextColor:"#172528",
+        primaryBorderColor:"#155e60",
+        lineColor:"#475458",
+        secondaryColor:"#f6f8f6",
+        tertiaryColor:"#f6f8f6",
+        fontFamily:"Space Grotesk, sans-serif",
+        fontSize:"15px"
+      },
+      flowchart:{curve:"basis",padding:14}
+    });
+  }catch(e){console.warn("mermaid init",e);}
+</script>
+</body>
+</html>
