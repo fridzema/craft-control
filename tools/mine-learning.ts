@@ -1,9 +1,7 @@
 import { scanCorpus } from "./lib/corpus";
 import { emptyLearning, addLearningEvent } from "./lib/learning";
 import { renderLearningReport } from "./lib/learning-report";
-
-const HOME = process.env["HOME"] ?? "";
-const ROOT = `${HOME}/.claude/projects`;
+import { loadConfig } from "./lib/config";
 
 function isoDate(): string {
   const d = new Date();
@@ -11,7 +9,9 @@ function isoDate(): string {
 }
 
 async function main(): Promise<void> {
-  const l = emptyLearning();
+  const cfg = await loadConfig();
+  const ROOT = cfg.historyRoot;
+  const l = emptyLearning(cfg.exploitation);
   const { files, badLines } = await scanCorpus(ROOT, (raw, project) => addLearningEvent(l, raw, project));
 
   const date = isoDate();

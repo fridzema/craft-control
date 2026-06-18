@@ -1,9 +1,7 @@
 import { scanCorpus } from "./lib/corpus";
 import { emptyQuality, addQualityEvent, finalizeQuality } from "./lib/quality";
 import { renderQualityReport } from "./lib/quality-report";
-
-const HOME = process.env["HOME"] ?? "";
-const ROOT = `${HOME}/.claude/projects`;
+import { loadConfig } from "./lib/config";
 
 function isoDate(): string {
   const d = new Date();
@@ -11,6 +9,7 @@ function isoDate(): string {
 }
 
 async function main(): Promise<void> {
+  const ROOT = (await loadConfig()).historyRoot;
   const q = emptyQuality();
   const { files, badLines } = await scanCorpus(ROOT, (raw, _project, file) => addQualityEvent(q, raw, file));
   finalizeQuality(q);

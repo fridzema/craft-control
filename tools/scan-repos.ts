@@ -4,11 +4,8 @@ import {
   activityStatus, readmeTier, aggregateLanguages,
 } from "./lib/repo-classify";
 import { renderMachineReport, renderGithubReport } from "./lib/repo-report";
+import { loadConfig, type Thresholds } from "./lib/config";
 import type { MachineRepo, GhRepo } from "./lib/repo-types";
-
-const HOME = process.env["HOME"] ?? "";
-const ROOT = process.argv[2] ?? `${HOME}/workspace`;
-const OWNER = "fridzema";
 
 function isoDate(now: Date): string {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
@@ -44,7 +41,7 @@ function extOf(path: string): string | undefined {
 
 const TEST_RE = /(^|\/)(tests?|spec)\/|\.(test|spec)\.|Test\.php$/i;
 
-async function scanMachine(path: string, now: Date): Promise<MachineRepo> {
+async function scanMachine(path: string, now: Date, t: Thresholds): Promise<MachineRepo> {
   const name = path.slice(path.lastIndexOf("/") + 1);
   const lastCommit = git(path, ["log", "-1", "--format=%cI"]) || undefined;
   const remote = git(path, ["remote", "get-url", "origin"]) || undefined;
@@ -63,9 +60,9 @@ async function scanMachine(path: string, now: Date): Promise<MachineRepo> {
     readmeWords = text.split(/\s+/).filter(Boolean).length;
   }
   return {
-    name, path, lastCommit, status: activityStatus(lastCommit, now), remote,
+    name, path, lastCommit, status: activityStatus(lastCommit, now, t), remote,
     fileCount: files.length, languages: aggregateLanguages(extCounts),
-    hasTests, readmeWords, readmeTier: readmeTier(readmeWords),
+    hasTests, readmeWords, readmeTier: readmeTier(readmeWords, t),
   };
 }
 
@@ -75,9 +72,9 @@ interface GhRaw {
   stargazerCount: number; diskUsage: number;
 }
 
-function scanGithub(now: Date): GhRepo[] {
+function scanGithub(now: Date, owner: string, t: Thresholds): GhRepo[] {
   const r = Bun.spawnSync([
-    "gh", "repo", "list", OWNER, "--limit", "300", "--json",
+    "gh", "repo", "list", owner, "--limit", "300", "--json",
     "name,isPrivate,isFork,isArchived,primaryLanguage,pushedAt,stargazerCount,diskUsage",
   ]);
   if (!r.success) { console.warn("gh failed; skipping GitHub scan"); return []; }
@@ -86,19 +83,20 @@ function scanGithub(now: Date): GhRepo[] {
     name: g.name, isPrivate: g.isPrivate, isFork: g.isFork, isArchived: g.isArchived,
     primaryLanguage: g.primaryLanguage?.name, pushedAt: g.pushedAt ?? undefined,
     stars: g.stargazerCount, diskUsage: g.diskUsage,
-    status: activityStatus(g.pushedAt ?? undefined, now),
+    status: activityStatus(g.pushedAt ?? undefined, now, t),
   }));
 }
 
 async function main(): Promise<void> {
+  const cfg = await loadConfig();
   const now = new Date();
   const date = isoDate(now);
 
-  const paths = await findRepos(ROOT);
+  const paths = await findRepos(cfg.workspaceRoot);
   const machine: MachineRepo[] = [];
-  for (const p of paths) machine.push(await scanMachine(p, now));
+  for (const p of paths) machine.push(await scanMachine(p, now, cfg.thresholds));
 
-  const github = scanGithub(now);
+  const github = scanGithub(now, cfg.githubOwner, cfg.thresholds);
 
   await Bun.write("data/repos-machine.json", JSON.stringify(machine, null, 2));
   await Bun.write("data/repos-github.json", JSON.stringify(github, null, 2));

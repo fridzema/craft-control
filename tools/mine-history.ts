@@ -1,10 +1,8 @@
 import { emptyAggregate, addEvent } from "./lib/aggregate";
 import { renderReport } from "./lib/report";
 import { scanCorpus } from "./lib/corpus";
+import { loadConfig } from "./lib/config";
 import type { Aggregate } from "./lib/types";
-
-const HOME = process.env["HOME"] ?? "";
-const ROOT = `${HOME}/.claude/projects`;
 
 function isoDate(): string {
   const d = new Date();
@@ -12,6 +10,7 @@ function isoDate(): string {
 }
 
 async function main(): Promise<void> {
+  const ROOT = (await loadConfig()).historyRoot;
   const agg = emptyAggregate();
   const { files, badLines } = await scanCorpus(ROOT, (raw, project) => addEvent(agg, raw, project));
 
