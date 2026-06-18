@@ -1,0 +1,7 @@
+{
+  "githubOwner": "auto",
+  "historyRoot": "~/.claude/projects",
+  "workspaceRoot": "~/workspace",
+  "exploitation": ["my-work-project", "client-repo-prefix"],
+  "thresholds": { "activeDays": 90, "dormantDays": 365, "churn": 5, "readmeStub": 100, "readmeOk": 400 }
+}
